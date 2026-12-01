@@ -1,0 +1,1758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A&P I: Nervous System Mastery Review | AnatomistLady</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #0b0f19;
+      color: #f1f5f9;
+    }
+    /* Custom scrollbar for dark mode */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0b0f19;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #475569;
+    }
+    .option-btn {
+      transition: all 0.16s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .option-btn:hover:not(:disabled) {
+      transform: translateX(4px);
+    }
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-card {
+      animation: fadeSlideIn 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-teal-400 selection:text-slate-950">
+
+  <!-- Skip link for ADA accessibility -->
+  <a href="#quiz-arena" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:bg-teal-400 focus:text-slate-950 focus:font-bold focus:rounded-lg">
+    Skip to Quiz Arena
+  </a>
+
+  <!-- Top Navigation & Live Mastery Telemetry Bar -->
+  <header class="sticky top-0 z-40 bg-slate-950/95 backdrop-blur-md border-b border-slate-800 shadow-lg">
+    <div class="max-w-6xl mx-auto px-4 py-3.5">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <div>
+          <div class="flex items-center gap-2.5">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-teal-500/15 border border-teal-400/40 text-teal-300 font-extrabold text-sm">
+              CNS
+            </span>
+            <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-white">
+              A&amp;P I: Nervous System Mastery Arcade
+            </h1>
+          </div>
+          <p class="text-xs sm:text-sm text-rose-400 font-medium mt-0.5">
+            Lecture Slide Mastery Engine • Neuron, Brain, Spine, Cranial Nerves, ANS &amp; Senses
+          </p>
+        </div>
+
+        <!-- Telemetry Counters -->
+        <div class="flex flex-wrap items-center gap-2 sm:gap-3" role="status" aria-live="polite">
+          <div class="bg-slate-900 border border-slate-800 rounded-xl px-3 py-1.5 text-center min-w-[78px]">
+            <div class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Mastered</div>
+            <div id="stat-mastered" class="text-base sm:text-lg font-extrabold text-teal-400">0 / 80</div>
+          </div>
+          <div class="bg-slate-900 border border-slate-800 rounded-xl px-3 py-1.5 text-center min-w-[72px]">
+            <div class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Queue</div>
+            <div id="stat-remaining" class="text-base sm:text-lg font-extrabold text-indigo-400">80</div>
+          </div>
+          <div class="bg-slate-900 border border-slate-800 rounded-xl px-3 py-1.5 text-center min-w-[72px]">
+            <div class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Streak</div>
+            <div id="stat-streak" class="text-base sm:text-lg font-extrabold text-amber-400">0 🔥</div>
+          </div>
+          <div class="bg-slate-900 border border-slate-800 rounded-xl px-3 py-1.5 text-center min-w-[76px]">
+            <div class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Accuracy</div>
+            <div id="stat-accuracy" class="text-base sm:text-lg font-extrabold text-slate-200">—</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="mt-3">
+        <div class="flex justify-between text-xs text-slate-400 mb-1">
+          <span id="progress-label">Overall Deck Mastery: 0%</span>
+          <span id="no-repeat-badge" class="text-teal-300 font-medium">✓ Anti-Repeat Mastery Filter Active</span>
+        </div>
+        <div class="w-full h-2.5 bg-slate-900 rounded-full overflow-hidden border border-slate-800">
+          <div id="progress-bar" class="h-full bg-gradient-to-r from-teal-500 via-cyan-400 to-indigo-500 transition-all duration-500" style="width: 0%"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main id="quiz-arena" class="flex-1 max-w-5xl w-full mx-auto px-4 py-6 sm:py-8">
+
+    <!-- Module Selector Tabs & Action Controls -->
+    <section aria-label="Module Selection and Controls" class="mb-6">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+        <h2 class="text-xs font-bold uppercase tracking-widest text-slate-400">Select Lecture Module</h2>
+        <div class="flex items-center gap-2">
+          <button id="btn-breakdown" type="button" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700 transition focus:outline-none focus:ring-2 focus:ring-teal-400">
+            📊 Mastery Report
+          </button>
+          <button id="btn-reset" type="button" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-rose-950/50 hover:bg-rose-900/60 text-rose-300 border border-rose-800/60 transition focus:outline-none focus:ring-2 focus:ring-rose-400">
+            ↺ Reset Progress
+          </button>
+        </div>
+      </div>
+
+      <div id="module-tabs" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2" role="tablist">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </section>
+
+    <!-- Active Question Card -->
+    <section id="question-container" aria-live="polite" class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 sm:p-8 shadow-2xl animate-card">
+      <!-- Dynamic Content Injected Here -->
+    </section>
+
+    <!-- Study Tip Banner -->
+    <footer class="mt-8 text-center text-xs text-slate-500 border-t border-slate-800/80 pt-5 pb-4">
+      <p>
+        Built exclusively from your A&amp;P I Lecture Decks (Nervous Tissue &amp; APs • Brain, Spinal Cord &amp; Cranial Nerves • Autonomic Nervous System • Somatic &amp; Special Senses).
+      </p>
+      <p class="mt-1">
+        Mastered questions are automatically retired from the active deck so they will not repeat until you master the module or reset.
+      </p>
+    </footer>
+  </main>
+
+  <!-- Custom Reset Confirmation Modal (No native confirm()) -->
+  <div id="modal-reset" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="reset-modal-title">
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-md w-full p-6 shadow-2xl">
+      <h3 id="reset-modal-title" class="text-lg font-bold text-white">Reset All Mastery Progress?</h3>
+      <p class="text-sm text-slate-300 mt-2">
+        This will clear your mastered questions, accuracy statistics, and streak across all 80 questions and reshuffle the entire deck.
+      </p>
+      <div class="mt-5 flex justify-end gap-3">
+        <button id="cancel-reset" type="button" class="px-4 py-2 text-sm font-semibold rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 transition">
+          Cancel
+        </button>
+        <button id="confirm-reset" type="button" class="px-4 py-2 text-sm font-bold rounded-xl bg-rose-600 hover:bg-rose-500 text-white transition">
+          Yes, Reset Deck
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mastery Breakdown Report Modal -->
+  <div id="modal-report" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="report-modal-title">
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-xl w-full p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <h3 id="report-modal-title" class="text-lg font-extrabold text-white">📊 Lecture Mastery Breakdown</h3>
+        <button id="close-report" type="button" class="text-slate-400 hover:text-white text-xl font-bold px-2" aria-label="Close Report">&times;</button>
+      </div>
+      <div id="report-body" class="mt-4 space-y-4">
+        <!-- Populated dynamically -->
+      </div>
+      <div class="mt-6 flex justify-end">
+        <button id="done-report" type="button" class="px-5 py-2 text-sm font-bold rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 transition">
+          Back to Study Arcade
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // QUESTION BANK: 80 HIGH-YIELD ITEMS DERIVED STRICTLY FROM ATTACHED DECKS
+    // =========================================================================
+    const MODULES = [
+      { id: 'ALL', name: 'All Modules', short: 'All (80)', badge: 'Comprehensive' },
+      { id: 'M1', name: 'Neuron & Action Potentials', short: '1. Neuron & APs', badge: 'Nervous Tissue' },
+      { id: 'M2', name: 'Brain, Spine & Cranial Nerves', short: '2. Brain & Spine', badge: 'CNS & Nerves' },
+      { id: 'M3', name: 'Autonomic Nervous System', short: '3. Autonomic', badge: 'Visceral Motor' },
+      { id: 'M4', name: 'Somatic & Special Senses', short: '4. Senses & Pathways', badge: 'Sensory & Motor' }
+    ];
+
+    const QUESTION_BANK = [
+      // -----------------------------------------------------------------------
+      // MODULE 1: NERVOUS TISSUE & ACTION POTENTIALS (20 Questions)
+      // -----------------------------------------------------------------------
+      {
+        id: 'm1_01',
+        module: 'M1',
+        topic: 'Nervous System Divisions',
+        question: 'Which division of the peripheral nervous system is part of the PNS, is affected by the CNS, yet can operate independently in directing digestive tract responses?',
+        options: [
+          'Enteric nervous system (ENS)',
+          'Somatic motor division',
+          'Sympathetic chain ganglia',
+          'Corticospinal tract'
+        ],
+        answer: 0,
+        explanation: 'As noted in the Nervous System overview slides, the enteric nervous system (ENS) is located in the digestive tract, is part of the PNS, and is affected by the CNS while remaining independent in directing responses.'
+      },
+      {
+        id: 'm1_02',
+        module: 'M1',
+        topic: 'Gray vs. White Matter Terminology',
+        question: 'When zooming out on nervous tissue organization, what is a cluster of neuron cell bodies and dendrites with little myelin called in the CNS versus the PNS?',
+        options: [
+          'Cortex/nuclei in the CNS; ganglion in the PNS',
+          'Tract in the CNS; nerve in the PNS',
+          'Ganglion in the CNS; nucleus in the PNS',
+          'Nerve in the CNS; tract in the PNS'
+        ],
+        answer: 0,
+        explanation: 'Gray matter consists of groups of neuron cell bodies and dendrites with little myelin: in the CNS it forms the cortex and nuclei, whereas in the PNS it forms ganglia. White matter (myelinated axons) forms tracts in the CNS and nerves in the PNS.'
+      },
+      {
+        id: 'm1_03',
+        module: 'M1',
+        topic: 'Neuron Organelles & Regions',
+        question: 'In a multipolar neuron, what is the chromatophilic substance (Nissl bodies) found within the cell body (soma), and where does the axon originate?',
+        options: [
+          'Extensive rough endoplasmic reticulum; originates at the axonal hillock (initial segment)',
+          'Bundles of myelin; originates at the synaptic knob',
+          'Dense neurofilaments; originates at the Nodes of Ranvier',
+          'Aggregated mitochondria; originates at the dendritic spine'
+        ],
+        answer: 0,
+        explanation: 'The neuron cell body contains a single nucleus, Golgi, mitochondria, neurofilaments, and extensive rough ER called chromatophilic substance (Nissl bodies). The axonal hillock is the transition known as the initial segment.'
+      },
+      {
+        id: 'm1_04',
+        module: 'M1',
+        topic: 'Structural Classification of Neurons',
+        question: 'Which structural type of neuron is actually pseudounipolar (split), functions as a sensory neuron whose dendrites can receive stimuli directly, and always has its cell body in a ganglion?',
+        options: [
+          'Unipolar neuron',
+          'Multipolar neuron',
+          'Bipolar neuron',
+          'Pyramidal Betz cell'
+        ],
+        answer: 0,
+        explanation: 'Unipolar neurons are actually pseudounipolar since their single process splits. They are sensory neurons whose dendrites can receive from stimuli directly and whose cell bodies are always located in ganglia (such as the DRG).'
+      },
+      {
+        id: 'm1_05',
+        module: 'M1',
+        topic: 'Rare Sensory Neurons',
+        question: 'Which neuron shape is rare and found specifically in the olfactory epithelium and the retina of the eye?',
+        options: [
+          'Bipolar neuron',
+          'Multipolar neuron',
+          'Pseudounipolar neuron',
+          'Motor efferent neuron'
+        ],
+        answer: 0,
+        explanation: 'Bipolar neurons have two processes (one axon and one dendrite) and are rare, found in specialized sensory structures such as the olfactory epithelium and the retina.'
+      },
+      {
+        id: 'm1_06',
+        module: 'M1',
+        topic: 'CNS Neuroglia',
+        question: 'Which CNS glial cells use foot processes around capillaries to form part of the blood-brain barrier (BBB), regulate passage from blood to brain, and remove neurotransmitters?',
+        options: [
+          'Astrocytes',
+          'Microglia',
+          'Oligodendrocytes',
+          'Satellite cells'
+        ],
+        answer: 0,
+        explanation: 'Astrocytes are the major supporting tissue in the CNS; their foot processes wrap capillaries to form part of the blood-brain barrier, regulate passage from blood to brain, and remove neurotransmitters.'
+      },
+      {
+        id: 'm1_07',
+        module: 'M1',
+        topic: 'CSF Production & Circulation',
+        question: 'Which CNS neuroglia line the fluid-filled ventricles and canals, produce cerebrospinal fluid (CSF), and use apical cilia to assist in its movement?',
+        options: [
+          'Ependymal cells',
+          'Microglial cells',
+          'Schwann cells',
+          'Oligodendrocytes'
+        ],
+        answer: 0,
+        explanation: 'Ependymal cells line the ventricles and central canal in the CNS, produce cerebrospinal fluid, assist in its movement via cilia, and filter/absorb blood components as part of the BBB.'
+      },
+      {
+        id: 'm1_08',
+        module: 'M1',
+        topic: 'CNS Immune Defense',
+        question: 'Which small CNS glial cells help remove bacteria and cell debris and mediate the inflammatory response?',
+        options: [
+          'Microglia',
+          'Astrocytes',
+          'Ependymal cells',
+          'Satellite cells'
+        ],
+        answer: 0,
+        explanation: 'Microglia are small glial cells in the CNS that remove bacteria and cellular debris through phagocytosis and participate in inflammatory responses.'
+      },
+      {
+        id: 'm1_09',
+        module: 'M1',
+        topic: 'PNS vs. CNS Myelination',
+        question: 'How do Schwann cells in the PNS differ structurally from oligodendrocytes in the CNS when forming myelin sheaths?',
+        options: [
+          'Schwann cells ONLY wrap around one segment of a single axon, whereas oligodendrocytes send out many processes to myelinate multiple axons',
+          'Schwann cells wrap multiple CNS axons simultaneously, whereas oligodendrocytes wrap only one PNS axon',
+          'Schwann cells form unmyelinated gray matter only, whereas oligodendrocytes form peripheral nerves',
+          'Schwann cells line ventricles, whereas oligodendrocytes surround dorsal root ganglia'
+        ],
+        answer: 0,
+        explanation: 'Unlike oligodendrocytes (which send out many processes to surround several axons in the CNS), Schwann cells in the PNS ONLY wrap around one 1–2 mm segment of a single axon.'
+      },
+      {
+        id: 'm1_10',
+        module: 'M1',
+        topic: 'Axon Regeneration',
+        question: 'Why is regeneration of damaged axons possible in the PNS (at ~3–4 mm/day) but much less likely in the CNS?',
+        options: [
+          'Schwann cells form a regeneration tube that guides the axon, whereas CNS oligodendrocytes do NOT proliferate to guide the axon',
+          'CNS neurons lack mitochondria and rough endoplasmic reticulum in their cell bodies',
+          'PNS neurons undergo rapid mitotic cell division to replace destroyed cell bodies',
+          'Oligodendrocytes secrete acetylcholinesterase that digests severed CNS axons'
+        ],
+        answer: 0,
+        explanation: 'In the PNS, Schwann cells form a tube distal to the injury that guides regrowth at 3–4 mm/day (provided the cell body survives). In the CNS, regeneration is less likely because oligodendrocytes do NOT proliferate to guide the axon.'
+      },
+      {
+        id: 'm1_11',
+        module: 'M1',
+        topic: 'Ion Channels',
+        question: 'Which type of ion channel has an intrinsic rate of randomly switching between open and closed states and directly contributes to the RESTING membrane potential?',
+        options: [
+          'Leakage channels',
+          'Voltage-gated channels',
+          'Ligand-gated (ionotropic) channels',
+          'Mechanically gated channels'
+        ],
+        answer: 0,
+        explanation: 'Leakage channels have an intrinsic rate of randomly switching between open and closed states, allowing ions to move across the membrane and contributing to the resting membrane potential (-70 mV).'
+      },
+      {
+        id: 'm1_12',
+        module: 'M1',
+        topic: 'Resting Membrane Potential',
+        question: 'When a neuron is at rest (approximately -70 mV), how are Na+ and K+ distributed across the polarized membrane?',
+        options: [
+          'Na+ concentration is ~10x higher OUTSIDE the cell, K+ is higher INSIDE, and negatively charged proteins/phosphates remain inside',
+          'K+ concentration is 10x higher OUTSIDE the cell, while Na+ is concentrated INSIDE the cytosol',
+          'Both Na+ and K+ are concentrated equally inside and outside, while Cl- pumps maintain +30 mV',
+          'All leakage channels are locked closed so zero ions cross the phospholipid bilayer'
+        ],
+        answer: 0,
+        explanation: 'At rest (-70 mV), outside is positive and inside is negative: Na+ is ~10 times more concentrated outside than inside, K+ is higher inside, and the cytosol contains negatively charged proteins, sulfates, and phosphates.'
+      },
+      {
+        id: 'm1_13',
+        module: 'M1',
+        topic: 'Action Potential Phases',
+        question: 'During an action potential, once threshold (-55 mV) is reached, what causes the rapid membrane voltage reversal up to +30 mV, and what immediately follows to repolarize the membrane?',
+        options: [
+          'Na+ channels open causing Na+ influx (depolarization to +30 mV); then K+ channels open causing K+ efflux (repolarization)',
+          'K+ channels open causing K+ influx (depolarization); then Na+ channels open causing Na+ efflux (repolarization)',
+          'Ca2+ efflux drives voltage to +30 mV; then Cl- influx restores -70 mV',
+          'Leakage channels close completely; then Nissl bodies pump protons out of the axon'
+        ],
+        answer: 0,
+        explanation: 'When threshold (-55 mV) is reached, voltage-gated Na+ channels open and Na+ rushes in, making the inside positive (+30 mV = depolarization). Positive charge then opens voltage-gated K+ channels, and K+ leaves the cell (= repolarization).'
+      },
+      {
+        id: 'm1_14',
+        module: 'M1',
+        topic: 'All-or-None Principle & Stimulus Coding',
+        question: 'Because action potentials follow the "all-or-none" law and always reach the same magnitude (+30 mV), how does the nervous system encode a STRONGER stimulus?',
+        options: [
+          'By increasing the FREQUENCY of action potentials generated, not their magnitude',
+          'By increasing the peak voltage of each action potential from +30 mV to +90 mV',
+          'By reversing the direction of conduction back toward the dendrites',
+          'By eliminating the absolute refractory period'
+        ],
+        answer: 0,
+        explanation: 'Action potentials are all-or-none and always have the same magnitude. Stronger stimuli are encoded by increasing the FREQUENCY (rate) of action potentials.'
+      },
+      {
+        id: 'm1_15',
+        module: 'M1',
+        topic: 'Refractory Periods',
+        question: 'Why can NO new action potential be initiated during the ABSOLUTE refractory period, and how does this affect impulse propagation?',
+        options: [
+          'Na+ inactivation gates block Na+ movement until voltage falls below -55 mV, ensuring one-way propagation down the axon',
+          'K+ channels are permanently locked shut, causing the action potential to travel bidirectionally',
+          'The Na+/K+ pump is turned off, preventing any ion flow until ATP is synthesized',
+          'Neurotransmitters are depleted from the synaptic cleft'
+        ],
+        answer: 0,
+        explanation: 'During the absolute refractory period, Na+ inactivation gates block any Na+ movement until the membrane falls below -55 mV. Because recently opened Na+ channels cannot reopen immediately, the AP moves in ONE direction down the axon. In the relative refractory period (below -55 mV), a stronger stimulus can fire an AP because K+ gates are still open.'
+      },
+      {
+        id: 'm1_16',
+        module: 'M1',
+        topic: 'Saltatory Conduction',
+        question: 'Why does myelination dramatically increase the conduction velocity of an action potential?',
+        options: [
+          'Myelin insulates the membrane so ion channels only exist at gaps (Nodes of Ranvier), allowing APs to "jump" via saltatory conduction',
+          'Myelin lowers the threshold voltage from -55 mV to -70 mV along the entire axon',
+          'Myelin contains voltage-gated Ca2+ pumps that pull Na+ ions forward',
+          'Myelin eliminates Nodes of Ranvier so current never leaves the cytosol'
+        ],
+        answer: 0,
+        explanation: 'Myelin is a lipid-rich insulator that excludes water and prevents ion flow across internodes. Ion channels are concentrated at the gaps (Nodes of Ranvier), so APs "jump" from node to node in saltatory conduction—much faster than traveling the entire membrane.'
+      },
+      {
+        id: 'm1_17',
+        module: 'M1',
+        topic: 'Graded Potentials & Summation',
+        question: 'In a receiving neuron, which ion movements produce an excitatory postsynaptic potential (EPSP) versus an inhibitory postsynaptic potential (IPSP)?',
+        options: [
+          'Na+ or Ca2+ entry causes depolarization (EPSP); K+ exit or Cl- entry causes hyperpolarization (IPSP)',
+          'K+ entry causes depolarization (EPSP); Na+ exit causes hyperpolarization (IPSP)',
+          'Cl- entry causes depolarization (EPSP); Ca2+ exit causes hyperpolarization (IPSP)',
+          'Na+ exit causes depolarization (EPSP); K+ entry causes hyperpolarization (IPSP)'
+        ],
+        answer: 0,
+        explanation: 'In graded postsynaptic potentials, if Na+ or Ca2+ enters the cell, depolarization occurs (excitatory = EPSP). If K+ leaves or Cl- enters, the inside becomes even more negative = hyperpolarization (inhibitory = IPSP). The axon hillock sums EPSPs and IPSPs to decide whether threshold is reached.'
+      },
+      {
+        id: 'm1_18',
+        module: 'M1',
+        topic: 'Chemical Synapse Transmission',
+        question: 'When an action potential arrives at a presynaptic axon terminal, which specific ion enters through voltage-gated channels to trigger the release of neurotransmitters?',
+        options: [
+          'Calcium (Ca2+)',
+          'Potassium (K+)',
+          'Chloride (Cl-)',
+          'Magnesium (Mg2+)'
+        ],
+        answer: 0,
+        explanation: 'Arrival of the AP at the presynaptic terminal opens voltage-gated Ca2+ channels; Ca2+ moves INTO the cell, causing synaptic vesicles to fuse and release neurotransmitters across the synaptic cleft.'
+      },
+      {
+        id: 'm1_19',
+        module: 'M1',
+        topic: 'Neurotransmitter Systems',
+        question: 'Which amino acid neurotransmitter is the primary EXCITATORY transmitter causing depolarization, whereas GABA and glycine are INHIBITORY transmitters causing hyperpolarization?',
+        options: [
+          'Glutamate',
+          'Serotonin (derived from tryptophan)',
+          'Substance P (a neuropeptide)',
+          'Norepinephrine (derived from tyrosine)'
+        ],
+        answer: 0,
+        explanation: 'Among amino acid neurotransmitters, glutamate is excitatory (causes depolarization), while glycine and GABA (gamma-aminobutyric acid) cause hyperpolarization (inhibitory). Biogenic amines include serotonin (from tryptophan) and dopamine/epinephrine/NE (from tyrosine).'
+      },
+      {
+        id: 'm1_20',
+        module: 'M1',
+        topic: 'Metabotropic Receptors & Signal Termination',
+        question: 'How does a metabotropic receptor differ from an ionotropic receptor when bound by a neurotransmitter (1st messenger)?',
+        options: [
+          'It activates a G protein and effector enzyme (e.g., adenylate cyclase) to produce a 2nd messenger (cAMP, IP3) for prolonged, amplified effects',
+          'It is a simple ligand-gated ion pore that opens instantaneously without G proteins or ATP',
+          'It uses acetylcholinesterase inside the cytosol to destroy the postsynaptic membrane',
+          'It only permits electrical gap junction current between cardiac cells'
+        ],
+        answer: 0,
+        explanation: 'Ionotropic receptors are direct ligand-gated ion channels. Metabotropic receptors bind the NT (1st messenger), activate a G protein and effector enzyme (adenylate cyclase or phospholipase C), and generate a 2nd messenger (cAMP, IP3) that alters ion channels, enzymes, or gene transcription. Synaptic signaling is terminated by enzymatic degradation (e.g., acetylcholinesterase) or reuptake.'
+      },
+
+      // -----------------------------------------------------------------------
+      // MODULE 2: BRAIN, SPINAL CORD & CRANIAL NERVES (22 Questions)
+      // -----------------------------------------------------------------------
+      {
+        id: 'm2_01',
+        module: 'M2',
+        topic: 'Embryonic Brain Vesicles',
+        question: 'During embryonic development, the 3 primary brain vesicles (prosencephalon, mesencephalon, rhombencephalon) divide into 5 secondary vesicles. Which secondary vesicles form the cerebrum, the pons/cerebellum, and the medulla oblongata respectively?',
+        options: [
+          'Telencephalon (cerebrum), Metencephalon (pons & cerebellum), Myelencephalon (medulla oblongata)',
+          'Diencephalon (cerebrum), Myelencephalon (pons & cerebellum), Metencephalon (medulla oblongata)',
+          'Mesencephalon (cerebrum), Telencephalon (pons & cerebellum), Diencephalon (medulla oblongata)',
+          'Prosencephalon (cerebrum), Rhombencephalon (pons & cerebellum), Mesencephalon (medulla oblongata)'
+        ],
+        answer: 0,
+        explanation: 'Prosencephalon becomes telencephalon (cerebrum) and diencephalon (thalamus, hypothalamus, epithalamus). Mesencephalon remains midbrain. Rhombencephalon becomes metencephalon (pons and cerebellum) and myelencephalon (medulla oblongata).'
+      },
+      {
+        id: 'm2_02',
+        module: 'M2',
+        topic: 'Spina Bifida & Neural Tube',
+        question: 'Spina bifida is a birth defect caused by incomplete closure of the embryonic neural tube. In which form do BOTH the meninges AND neural tissue emerge through the vertebral column?',
+        options: [
+          'Myelomeningocele',
+          'Meningocele',
+          'Spina bifida occulta',
+          'Hydrocephalus internus'
+        ],
+        answer: 0,
+        explanation: 'As shown on the Spina Bifida slide, occulta has no protrusion, meningocele involves protrusion of meninges/CSF only, and myelomeningocele involves the emergence of BOTH meninges and neural tissue through the vertebral column.'
+      },
+      {
+        id: 'm2_03',
+        module: 'M2',
+        topic: 'Cerebral Sulci & Lobes',
+        question: 'Which sulcus separates the frontal lobe from the parietal lobe, and which sulcus separates the temporal lobe from the rest of the cerebrum?',
+        options: [
+          'Central sulcus (frontal/parietal); Lateral sulcus (temporal)',
+          'Parieto-occipital sulcus (frontal/parietal); Central sulcus (temporal)',
+          'Longitudinal fissure (frontal/parietal); Corpus callosum (temporal)',
+          'Lateral sulcus (frontal/parietal); Transverse fissure (temporal)'
+        ],
+        answer: 0,
+        explanation: 'The central sulcus separates the frontal lobe (precentral gyrus) from the parietal lobe (postcentral gyrus). The lateral sulcus separates the temporal lobe, and the parieto-occipital sulcus separates the parietal and occipital lobes.'
+      },
+      {
+        id: 'm2_04',
+        module: 'M2',
+        topic: 'Functional Cortical Areas',
+        question: 'Which cortical area is located in the frontal lobe (usually left hemisphere) to coordinate muscles of the mouth, tongue, and larynx for SPEECH production, versus the area in the parietal/temporal lobes for understanding speech and reading?',
+        options: [
+          'Broca’s area (speech production); Wernicke’s area (speech & reading comprehension)',
+          'Wernicke’s area (speech production); Broca’s area (speech & reading comprehension)',
+          'Frontal eye field (speech production); Insula (reading comprehension)',
+          'Postcentral gyrus (speech production); Precentral gyrus (speech comprehension)'
+        ],
+        answer: 0,
+        explanation: 'Broca’s area (Areas 44, 45 in the frontal lobe, usually left) coordinates muscles for speech production. Wernicke’s area (Areas 39, 40 in the parietal & temporal lobes) is responsible for understanding speech and reading and choosing words.'
+      },
+      {
+        id: 'm2_05',
+        module: 'M2',
+        topic: 'Basal Nuclei & Basal Forebrain',
+        question: 'Which subcortical gray matter structures form the striatum of the basal nuclei (which compare cortical processing with general activity to influence planned movement), and what is the role of the basal forebrain?',
+        options: [
+          'Caudate and putamen (plus globus pallidus); basal forebrain produces acetylcholine for attention to sensory input',
+          'Thalamus and pineal body; basal forebrain produces melatonin for circadian sleep',
+          'Superior and inferior colliculi; basal forebrain regulates heart rate and breathing',
+          'Hippocampus and amygdala; basal forebrain controls voluntary eye movement'
+        ],
+        answer: 0,
+        explanation: 'The basal nuclei (caudate + putamen = striatum, along with globus pallidus) compare cortical processing with general activity to modulate planned movements. The basal forebrain produces acetylcholine to increase attention to sensory stimuli.'
+      },
+      {
+        id: 'm2_06',
+        module: 'M2',
+        topic: 'Diencephalon: Thalamus',
+        question: 'Surrounded by the walls of the third ventricle, the thalamus acts as a sensory relay and filter deciding which stimuli receive attention. Which sensory pathway is the ONLY exception that goes directly to the cerebrum without passing through the thalamus first?',
+        options: [
+          'Olfaction (sense of smell)',
+          'Vision (optic tract)',
+          'Audition (hearing)',
+          'Somatosensation (fine touch)'
+        ],
+        answer: 0,
+        explanation: 'Most sensory input ascends through the spinal cord and brainstem to the thalamus before relaying to the cerebrum—EXCEPT olfaction (smell), which projects directly to the cerebral cortex.'
+      },
+      {
+        id: 'm2_07',
+        module: 'M2',
+        topic: 'Diencephalon: Hypothalamus & Epithalamus',
+        question: 'Which structure links the nervous system to the endocrine system via the infundibulum, serves as the boss of the ANS (regulating temperature, hunger, thirst, electrolytes), and includes mammillary bodies for olfactory memory?',
+        options: [
+          'Hypothalamus',
+          'Epithalamus (pineal gland)',
+          'Corpus callosum',
+          'Medulla oblongata'
+        ],
+        answer: 0,
+        explanation: 'The hypothalamus lies inferior/anterior to the thalamus, connects to the pituitary via the infundibulum, governs homeostasis and the ANS (temperature, hunger, thirst, water/electrolyte balance, rage/fear), and features mammillary bodies for memory/emotional response to smell.'
+      },
+      {
+        id: 'm2_08',
+        module: 'M2',
+        topic: 'Midbrain Corpora Quadrigemina',
+        question: 'In the dorsal roof (tectum) of the midbrain, what are the distinct functions of the superior colliculi versus the inferior colliculi?',
+        options: [
+          'Superior colliculi mediate visual reflexes (orienting eyes/head to sound or touch); inferior colliculi relay auditory pathways',
+          'Superior colliculi relay olfactory signals; inferior colliculi control chewing and salivation',
+          'Superior colliculi regulate cardiac rate; inferior colliculi regulate blood vessel diameter',
+          'Superior colliculi store long-term declarative memory; inferior colliculi produce CSF'
+        ],
+        answer: 0,
+        explanation: 'The midbrain tectum houses the corpora quadrigemina: the inferior colliculi are relays for auditory pathways, while the superior colliculi coordinate visual reflexes (correlating auditory/somatosensory and visual maps to orient eyes and head).'
+      },
+      {
+        id: 'm2_09',
+        module: 'M2',
+        topic: 'Pons & Medulla Oblongata',
+        question: 'Which brainstem region contains the cardiac center, vasomotor center, respiratory center, reflex centers for coughing/sneezing/vomiting, and two anterior swellings called pyramids?',
+        options: [
+          'Medulla oblongata',
+          'Pons',
+          'Midbrain tegmentum',
+          'Epithalamus'
+        ],
+        answer: 0,
+        explanation: 'The medulla oblongata extends from the foramen magnum to the pons, displays the anterior pyramids (descending motor tracts), and contains vital discrete nuclei regulating heart rate (cardiac), blood vessel diameter (vasomotor), breathing (respiratory), swallowing, vomiting, coughing, and sneezing.'
+      },
+      {
+        id: 'm2_10',
+        module: 'M2',
+        topic: 'Reticular Formation',
+        question: 'Scattered throughout the brainstem, the reticular formation is part of the reticular activating system (RAS). What is its critical physiological role, and what happens if these cells are damaged?',
+        options: [
+          'Arousing and maintaining consciousness, regulating sleep-wake cycles, and filtering sensory impulses; damage causes coma',
+          'Coordinating rapid alternating hand movements; damage causes resting hand tremor',
+          'Producing melatonin at night; damage causes night blindness',
+          'Reabsorbing CSF into venous blood; damage causes spina bifida'
+        ],
+        answer: 0,
+        explanation: 'The reticular activating system (RAS) arouses and maintains consciousness, regulates sleep-wake cycles, and filters incoming sensory impulses (passing important ones like pain). Damage to these cells results in coma.'
+      },
+      {
+        id: 'm2_11',
+        module: 'M2',
+        topic: 'Cerebellum',
+        question: 'How does the cerebellum coordinate skilled, automated motor activities ("just like riding a bike") and maintain posture and balance?',
+        options: [
+          'It compares descending motor copies (via the pons) with ascending proprioceptive/sensory input (via the inferior olive)',
+          'It initiates all voluntary muscle contractions directly via upper motor Betz cells',
+          'It secretes dopamine into the superior sagittal sinus to relax skeletal muscles',
+          'It relays visual impulses directly to the primary visual cortex'
+        ],
+        answer: 0,
+        explanation: 'The cerebellum receives a copy of descending motor commands from the cerebrum via the pons and compares it with ascending sensory/proprioceptive information entering via the inferior olive, coordinating skeletal muscle activity, balance, and automated learned movements.'
+      },
+      {
+        id: 'm2_12',
+        module: 'M2',
+        topic: 'Spinal Cord Gross Anatomy',
+        question: 'The spinal cord extends from the foramen magnum to the second lumbar vertebra (L2) and gives rise to 31 pairs of spinal nerves. What are the tapered inferior end, the fibrous anchoring strand, and the collection of nerve roots extending below L2 called?',
+        options: [
+          'Conus medullaris (tapered end), filum terminale (anchoring strand), cauda equina (nerve roots)',
+          'Cauda equina (tapered end), conus medullaris (anchoring strand), filum terminale (nerve roots)',
+          'Cervical enlargement, lumbar enlargement, and central canal',
+          'Falx cerebri, tentorium cerebelli, and arachnoid trabeculae'
+        ],
+        answer: 0,
+        explanation: 'The spinal cord terminates at L2 as the conus medullaris; the filum terminale anchors it inferiorly, and the bundle of lumbosacral nerve roots descending through the vertebral canal forms the cauda equina.'
+      },
+      {
+        id: 'm2_13',
+        module: 'M2',
+        topic: 'Spinal Cord Cross-Section',
+        question: 'In a cross-section of the spinal cord, what functional signals are housed in the posterior (dorsal) gray horn, anterior (ventral) gray horn, and lateral gray horn?',
+        options: [
+          'Posterior horn = sensory; Anterior horn = somatic motor; Lateral horn = sympathetic ANS (thoracic/upper lumbar)',
+          'Posterior horn = somatic motor; Anterior horn = sensory; Lateral horn = parasympathetic cranial outflow',
+          'Posterior horn = sympathetic ANS; Anterior horn = ascending pain tracts; Lateral horn = sensory',
+          'Posterior horn = CSF production; Anterior horn = dural sinuses; Lateral horn = dorsal root ganglia'
+        ],
+        answer: 0,
+        explanation: 'On the whole, dorsal/posterior is SENSORY (posterior gray horn & ascending posterior columns) and ventral/anterior is MOTOR (anterior gray horn). The lateral gray horn houses sympathetic ANS cell bodies.'
+      },
+      {
+        id: 'm2_14',
+        module: 'M2',
+        topic: 'Cranial Meninges & Dural Folds',
+        question: 'From outside in, the meninges are dura mater, arachnoid mater, and pia mater. What are the two inward dural folds that separate the cerebral hemispheres and separate the cerebrum from the cerebellum?',
+        options: [
+          'Falx cerebri (between hemispheres) and tentorium cerebelli (between cerebrum and cerebellum)',
+          'Tentorium cerebelli (between hemispheres) and falx cerebri (between cerebrum and cerebellum)',
+          'Arachnoid trabeculae and choroid plexus',
+          'Epineurium and perineurium'
+        ],
+        answer: 0,
+        explanation: 'The tough outer dura mater splits to form venous dural sinuses and folds inward as the falx cerebri (between cerebral hemispheres) and tentorium cerebelli (between cerebrum and cerebellum), continuing down to S2.'
+      },
+      {
+        id: 'm2_15',
+        module: 'M2',
+        topic: 'Cerebrospinal Fluid (CSF) Circulation',
+        question: 'Trace the exact anatomical pathway of cerebrospinal fluid (CSF) from its primary site of formation to its reabsorption into venous blood:',
+        options: [
+          'Lateral ventricles → interventricular foramina → 3rd ventricle → cerebral aqueduct → 4th ventricle → apertures → subarachnoid space → arachnoid granulations → superior sagittal sinus',
+          '4th ventricle → cerebral aqueduct → 3rd ventricle → interventricular foramina → lateral ventricles → subdural space → jugular vein',
+          'Subarachnoid space → arachnoid granulations → 4th ventricle → central canal → choroid plexus → internal carotid artery',
+          'Third ventricle → lateral ventricles → cerebral aqueduct → epidural space → pia mater → superior sagittal sinus'
+        ],
+        answer: 0,
+        explanation: 'Produced by the choroid plexus (~500 mL constantly circulating), CSF flows from the lateral ventricles through the interventricular foramina into the 3rd ventricle, down the cerebral aqueduct into the 4th ventricle, out the median/lateral apertures into the subarachnoid space, and is reabsorbed via arachnoid granulations into the dural venous sinuses.'
+      },
+      {
+        id: 'm2_16',
+        module: 'M2',
+        topic: 'Cerebral Arterial Supply',
+        question: 'Which two pairs of arteries enter the cranium and anastomose at the base of the brain to form the Circle of Willis, protecting against blood flow interruption?',
+        options: [
+          'Internal carotid arteries and vertebral arteries (which merge into the basilar artery)',
+          'External carotid arteries and internal jugular veins',
+          'Superior sagittal sinus and transverse sinuses',
+          'Subclavian veins and anterior spinal veins'
+        ],
+        answer: 0,
+        explanation: 'The brain’s blood supply enters through the internal carotid arteries and the vertebral arteries (joining to form the basilar artery), giving rise to the anastomotic Circle of Willis.'
+      },
+      {
+        id: 'm2_17',
+        module: 'M2',
+        topic: 'Connective Tissue Coverings of a Nerve',
+        question: 'From outermost to innermost, what are the three connective tissue sheaths organizing a peripheral nerve?',
+        options: [
+          'Epineurium (entire nerve) → Perineurium (around each fascicle) → Endoneurium (around individual axons)',
+          'Endoneurium (entire nerve) → Perineurium (around each fascicle) → Epineurium (around individual axons)',
+          'Dura mater → Arachnoid mater → Pia mater',
+          'Epimysium → Perimysium → Endomysium'
+        ],
+        answer: 0,
+        explanation: 'A peripheral nerve is wrapped externally by dense epineurium, bundles of axons (fascicles) are surrounded by perineurium, and individual axons are surrounded by endoneurium.'
+      },
+      {
+        id: 'm2_18',
+        module: 'M2',
+        topic: 'Cranial Nerves: Pure Sensory',
+        question: 'All cranial nerves except the first two arise from the brainstem. Which three pairs of cranial nerves are classified as PURELY SENSORY?',
+        options: [
+          'CN I (Olfactory), CN II (Optic), and CN VIII (Vestibulocochlear)',
+          'CN III (Oculomotor), CN IV (Trochlear), and CN VI (Abducens)',
+          'CN V (Trigeminal), CN VII (Facial), and CN IX (Glossopharyngeal)',
+          'CN X (Vagus), CN XI (Accessory), and CN XII (Hypoglossal)'
+        ],
+        answer: 0,
+        explanation: 'Per the Cranial Nerve slides ("Some Say Marry Money, But My Brother Says Big Brains Matter Most"), the three purely sensory cranial nerves are CN I (Olfactory), CN II (Optic), and CN VIII (Vestibulocochlear).'
+      },
+      {
+        id: 'm2_19',
+        module: 'M2',
+        topic: 'Cranial Nerves: Extraocular & Neck/Tongue Motor',
+        question: 'Which cranial nerve innervates the lateral rectus eye muscle (abduction), and which cranial nerve innervates neck/cervical spine muscles (trapezius and sternocleidomastoid)?',
+        options: [
+          'CN VI (Abducens) for lateral rectus; CN XI (Accessory) for neck and cervical spine',
+          'CN IV (Trochlear) for lateral rectus; CN XII (Hypoglossal) for neck and cervical spine',
+          'CN III (Oculomotor) for lateral rectus; CN X (Vagus) for neck and cervical spine',
+          'CN V (Trigeminal) for lateral rectus; CN IX (Glossopharyngeal) for neck and cervical spine'
+        ],
+        answer: 0,
+        explanation: 'CN III (Oculomotor) controls 4 extraocular muscles, eyelid, and pupil constriction; CN IV (Trochlear) controls superior oblique; CN VI (Abducens) controls lateral rectus; CN XI (Accessory) controls neck/cervical spine; CN XII (Hypoglossal) moves the tongue.'
+      },
+      {
+        id: 'm2_20',
+        module: 'M2',
+        topic: 'Cranial Nerves: Mixed Functions',
+        question: 'Which cranial nerve has ophthalmic, maxillary, and mandibular divisions for facial sensation and chewing, and which mixed nerve controls facial expression, anterior tongue taste, and salivation?',
+        options: [
+          'CN V (Trigeminal) for facial sensation/chewing; CN VII (Facial) for facial expression, taste, and salivation',
+          'CN VII (Facial) for facial sensation/chewing; CN IX (Glossopharyngeal) for facial expression',
+          'CN IX (Glossopharyngeal) for chewing; CN X (Vagus) for facial expression',
+          'CN V (Trigeminal) for anterior tongue taste; CN XII (Hypoglossal) for facial sensation'
+        ],
+        answer: 0,
+        explanation: 'Mixed cranial nerves include CN V (Trigeminal: ophthalmic, maxillary, mandibular divisions), CN VII (Facial: taste, saliva, facial expression), CN IX (Glossopharyngeal: oral cavity/upper throat, taste, saliva), and CN X (Vagus: GI tract, oral cavity, heart).'
+      },
+      {
+        id: 'm2_21',
+        module: 'M2',
+        topic: 'Cervical & Brachial Nerve Plexuses',
+        question: 'Spinal nerves T2–T11 do not form plexuses, whereas C1–T1 reorganize into cervical and brachial plexuses. Which nerve from the cervical plexus (C1–C5) innervates the diaphragm, and which brachial plexus nerve innervates the shoulder?',
+        options: [
+          'Phrenic nerve (diaphragm); Axillary nerve (shoulder)',
+          'Radial nerve (diaphragm); Musculocutaneous nerve (shoulder)',
+          'Ulnar nerve (diaphragm); Median nerve (shoulder)',
+          'Obturator nerve (diaphragm); Femoral nerve (shoulder)'
+        ],
+        answer: 0,
+        explanation: 'The cervical plexus (C1–C5) gives rise to the phrenic nerve innervating the diaphragm. The brachial plexus (C4–T1) gives rise to the axillary (shoulder), radial (posterior arm/forearm), musculocutaneous (anterior arm), ulnar, and median nerves.'
+      },
+      {
+        id: 'm2_22',
+        module: 'M2',
+        topic: 'Lumbar & Sacral Nerve Plexuses',
+        question: 'In the lower limb, which nerve innervates the medial thigh (adductors), which innervates the anterior thigh, and which two nerves are bound together to form the large sciatic nerve?',
+        options: [
+          'Obturator (medial thigh), Femoral (anterior thigh), and Tibial + Common fibular nerves bound together = Sciatic nerve',
+          'Femoral (medial thigh), Obturator (anterior thigh), and Radial + Ulnar nerves bound together = Sciatic nerve',
+          'Common fibular (medial thigh), Tibial (anterior thigh), and Phrenic + Axillary = Sciatic nerve',
+          'Sciatic (medial thigh), Pudendal (anterior thigh), and Saphenous + Vagus = Femoral nerve'
+        ],
+        answer: 0,
+        explanation: 'From the lumbar and sacral plexuses: the obturator nerve supplies the medial thigh, the femoral nerve supplies the anterior thigh, and the sciatic nerve consists of the tibial and common fibular nerves bound together.'
+      },
+
+      // -----------------------------------------------------------------------
+      // MODULE 3: AUTONOMIC NERVOUS SYSTEM (16 Questions)
+      // -----------------------------------------------------------------------
+      {
+        id: 'm3_01',
+        module: 'M3',
+        topic: 'ANS Divisions & Effectors',
+        question: 'Which three effector tissue types are regulated without conscious effort by the autonomic nervous system (ANS), and what are the anatomical outflow designations of its two divisions?',
+        options: [
+          'Smooth muscle, cardiac muscle, and glands; Sympathetic = thoracolumbar (T1–L2), Parasympathetic = craniosacral',
+          'Skeletal muscle, bone, and cartilage; Sympathetic = craniosacral, Parasympathetic = thoracolumbar',
+          'Smooth muscle, skeletal muscle, and epidermis; Sympathetic = cervical, Parasympathetic = lumbar',
+          'Cardiac muscle, tendons, and ligaments; Sympathetic = sacral, Parasympathetic = thoracic'
+        ],
+        answer: 0,
+        explanation: 'The ANS regulates smooth muscle, cardiac muscle, and glands without conscious effort. The sympathetic ("fight-or-flight") division is thoracolumbar (T1–L2), while the parasympathetic ("rest-and-digest") division is craniosacral.'
+      },
+      {
+        id: 'm3_02',
+        module: 'M3',
+        topic: 'White vs. Gray Rami Communicantes',
+        question: 'How do white rami communicantes differ from gray rami communicantes in the sympathetic division?',
+        options: [
+          'White rami contain myelinated preganglionic fibers (found ONLY at T1–L2); gray rami contain unmyelinated postganglionic fibers (present at ALL spinal levels)',
+          'White rami contain unmyelinated postganglionic fibers at all levels; gray rami contain myelinated preganglionic fibers at S2–S4',
+          'White rami carry somatic sensory fibers to the brain; gray rami carry parasympathetic fibers to the heart',
+          'White rami connect the two cerebral hemispheres; gray rami anchor the spinal cord to the coccyx'
+        ],
+        answer: 0,
+        explanation: 'White rami communicantes are found ONLY between T1 and L2 and carry myelinated preganglionic sympathetic fibers from the spinal nerve to the sympathetic chain. Gray rami communicantes are present at ALL spinal levels (including cervical and sacral) and carry unmyelinated postganglionic fibers back to the spinal nerves.'
+      },
+      {
+        id: 'm3_03',
+        module: 'M3',
+        topic: 'Sympathetic Ganglia & Pathways',
+        question: 'When a sympathetic preganglionic fiber enters the paravertebral sympathetic chain via a white ramus, what are its three possible projection pathways?',
+        options: [
+          '1) Synapse at the same chain level, 2) ascend/descend to synapse at a higher/lower chain ganglion, or 3) pass through without synapsing via a splanchnic nerve to a prevertebral (collateral) ganglion',
+          '1) Synapse in the dorsal root ganglion, 2) enter the cerebral aqueduct, or 3) innervate skeletal muscle directly',
+          '1) Synapse in the ciliary ganglion, 2) enter the otic ganglion, or 3) terminate in the posterior pituitary',
+          '1) Ascend to the postcentral gyrus, 2) cross at the optic chiasm, or 3) synapse in the basal forebrain'
+        ],
+        answer: 0,
+        explanation: 'Per Figure 15.3, a central sympathetic axon can: (a) synapse in a chain ganglion at the same level, (b) travel superiorly or inferiorly in the sympathetic trunk to synapse at another level, or (c) pass through without synapsing via a splanchnic nerve to synapse in a prevertebral/collateral ganglion (celiac, superior mesenteric, inferior mesenteric).'
+      },
+      {
+        id: 'm3_04',
+        module: 'M3',
+        topic: 'Adrenal Medulla Exception',
+        question: 'What is the notable anatomical exception regarding preganglionic sympathetic fibers projecting to the adrenal medulla?',
+        options: [
+          'Preganglionic fibers do NOT synapse with postganglionic neurons; they stimulate the adrenal medulla directly',
+          'Preganglionic fibers originate in the midbrain Edinger-Westphal nucleus instead of the spinal cord',
+          'The adrenal medulla is innervated exclusively by cranial nerve X (vagus)',
+          'Postganglionic fibers travel through the dorsal root ganglion before reaching the adrenal cortex'
+        ],
+        answer: 0,
+        explanation: 'As highlighted in the Sympathetic Division slides, preganglionic sympathetic fibers to the adrenal medulla pass through the chain and splanchnic nerves without synapsing with postganglionic neurons.'
+      },
+      {
+        id: 'm3_05',
+        module: 'M3',
+        topic: 'Parasympathetic Cranial Outflow & Terminal Ganglia',
+        question: 'Which four cranial nerves carry parasympathetic preganglionic fibers to terminal ganglia (such as the ciliary, pterygopalatine, submandibular, and otic ganglia) and to thoracic/abdominal viscera?',
+        options: [
+          'CN III (Oculomotor), CN VII (Facial), CN IX (Glossopharyngeal), and CN X (Vagus)',
+          'CN I (Olfactory), CN II (Optic), CN V (Trigeminal), and CN VIII (Vestibulocochlear)',
+          'CN IV (Trochlear), CN VI (Abducens), CN XI (Accessory), and CN XII (Hypoglossal)',
+          'CN II (Optic), CN III (Oculomotor), CN V (Trigeminal), and CN XII (Hypoglossal)'
+        ],
+        answer: 0,
+        explanation: 'Parasympathetic preganglionic fibers of the head travel in CN III (to ciliary ganglion), CN VII (to pterygopalatine & submandibular ganglia), and CN IX (to otic ganglion), while preganglionic fibers for the thorax and abdomen travel in CN X (Vagus).'
+      },
+      {
+        id: 'm3_06',
+        module: 'M3',
+        topic: 'Autonomic Varicosities',
+        question: 'Instead of forming a single synaptic end bulb like a somatic neuromuscular junction, how do postganglionic autonomic axons release neurotransmitters onto smooth muscle effectors?',
+        options: [
+          'From postganglionic varicosities—swellings along the length of the branching axon that release neurotransmitter across an extended network',
+          'Through myelinated Nodes of Ranvier that fuse directly with skeletal muscle T-tubules',
+          'By secreting hormones directly into the superior sagittal dural sinus',
+          'Via electrical gap junctions inside the dorsal root ganglion'
+        ],
+        answer: 0,
+        explanation: 'Autonomic postganglionic axons feature postganglionic varicosities: vesicle-filled swellings along the length of the fiber that release neurotransmitter over an extended network of target smooth muscle or gland cells.'
+      },
+      {
+        id: 'm3_07',
+        module: 'M3',
+        topic: 'Somatic vs. Autonomic Efferent Pathways',
+        question: 'Compare the efferent motor pathways of the somatic nervous system and the autonomic nervous system:',
+        options: [
+          'Somatic uses ONE myelinated motor neuron from ventral horn to skeletal muscle; Autonomic uses a myelinated preganglionic neuron synapsing in a ganglion with an unmyelinated postganglionic neuron',
+          'Somatic uses a two-neuron ganglionic chain; Autonomic uses a single unmyelinated neuron directly to visceral organs',
+          'Both somatic and autonomic pathways synapse in paravertebral sympathetic chain ganglia',
+          'Somatic motor neurons originate in the lateral horn; Autonomic preganglionic neurons originate in the precentral gyrus'
+        ],
+        answer: 0,
+        explanation: 'A somatic efferent pathway has a single myelinated motor neuron extending from the ventral horn directly to skeletal muscle. An autonomic efferent pathway has a myelinated presynaptic neuron synapsing in an autonomic ganglion with an unmyelinated postsynaptic neuron leading to visceral effectors.'
+      },
+      {
+        id: 'm3_08',
+        module: 'M3',
+        topic: 'Short vs. Long Visceral Reflexes',
+        question: 'How does a SHORT autonomic reflex differ from a LONG autonomic reflex?',
+        options: [
+          'A short reflex synapses directly in a peripheral autonomic ganglion without CNS involvement, whereas a long reflex involves sensory synapse and integration in the spinal cord or brain',
+          'A short reflex travels to the cerebral cortex first, whereas a long reflex stays entirely inside the gut wall',
+          'A short reflex controls skeletal muscles, whereas a long reflex controls cardiac muscle',
+          'A short reflex uses only cranial nerves, whereas a long reflex uses only sacral nerves'
+        ],
+        answer: 0,
+        explanation: 'In a short reflex, the sensory receptor neuron synapses directly in a peripheral ganglion onto a postganglionic fiber (bypassing the CNS). In a long reflex, sensory input enters and integrates within the spinal cord or brain.'
+      },
+      {
+        id: 'm3_09',
+        module: 'M3',
+        topic: 'Referred Pain',
+        question: 'According to the Referred Pain chart, visceral pain from the heart and visceral pain from the lung/diaphragm are commonly perceived at which somatic body regions?',
+        options: [
+          'Heart pain refers to the left pectoral/shoulder and medial left arm; lung and diaphragm pain refers to the neck and superior shoulder region',
+          'Heart pain refers exclusively to the lower lumbar back; lung pain refers to the medial thigh',
+          'Heart pain refers to the right lower abdominal quadrant; diaphragm pain refers to the plantar foot',
+          'Visceral organs never produce referred somatic sensations'
+        ],
+        answer: 0,
+        explanation: 'Conscious perception of visceral sensations maps to specific somatic regions: heart pain classically refers to the left chest and medial left arm, while lung and diaphragm irritation refers to the neck/shoulder (C3–C5 dermatome region).'
+      },
+      {
+        id: 'm3_10',
+        module: 'M3',
+        topic: 'Pupillary Light Reflex (Parasympathetic)',
+        question: 'When bright light is shined into the right eye only, action potentials travel via the optic nerve to the pretectal nuclei, which stimulate BOTH sides of the Edinger-Westphal nucleus. What happens next?',
+        options: [
+          'Both right and left oculomotor nerves (CN III) project to the ciliary ganglia, releasing ACh to contract circular iris muscles so BOTH pupils constrict',
+          'Only the right pupil constricts while the left pupil dilates via norepinephrine',
+          'The superior cervical ganglion releases epinephrine to contract radial iris muscles',
+          'The trochlear nerve (CN IV) closes both eyelids permanently'
+        ],
+        answer: 0,
+        explanation: 'The pupillary light reflex is consensual: light in one eye activates both pretectal nuclei and both Edinger-Westphal nuclei in the midbrain, sending parasympathetic signals via both CN III nerves to the ciliary ganglia, releasing ACh to contract circular iris muscles and constrict BOTH pupils.'
+      },
+      {
+        id: 'm3_11',
+        module: 'M3',
+        topic: 'Pupillary Dilation (Mydriasis)',
+        question: 'In dim light or when phenylephrine eye drops are administered, how does the sympathetic system cause pupillary dilation (mydriasis)?',
+        options: [
+          'Postganglionic fibers from the superior cervical ganglion release norepinephrine onto adrenergic receptors, stimulating radial iris smooth muscles to contract',
+          'Postganglionic fibers from the ciliary ganglion release ACh onto circular iris muscles',
+          'CN III stimulates the ciliary muscle to flatten the lens and close the pupil',
+          'Parasympathetic fibers from the otic ganglion inhibit the optic nerve'
+        ],
+        answer: 0,
+        explanation: 'Sympathetic preganglionic neurons synapse in the superior cervical ganglion; postganglionic fibers release norepinephrine (mimicked by phenylephrine) onto adrenergic receptors of the radial iris smooth muscle fibers, contracting them to dilate the pupil (mydriasis).'
+      },
+      {
+        id: 'm3_12',
+        module: 'M3',
+        topic: 'Central Autonomic Fiber Tracts',
+        question: 'Which two major descending fiber tracts carry autonomic regulatory commands from the hypothalamus to brainstem nuclei (Edinger-Westphal, dorsal motor nucleus of vagus, nucleus ambiguus) and the spinal cord?',
+        options: [
+          'Medial forebrain bundle and dorsal longitudinal fasciculus',
+          'Fasciculus gracilis and fasciculus cuneatus',
+          'Lateral and anterior corticospinal tracts',
+          'Corpus callosum and anterior commissure'
+        ],
+        answer: 0,
+        explanation: 'As illustrated in Figure 15.8 (Fiber Tracts of the Central Autonomic System), the hypothalamus projects to brainstem and spinal autonomic centers primarily via the medial forebrain bundle and the dorsal longitudinal fasciculus.'
+      },
+      {
+        id: 'm3_13',
+        module: 'M3',
+        topic: 'Limbic System & Emotional Visceral Responses',
+        question: 'Which interconnected limbic structures form a rim around the corpus callosum and connect emotional responses and memory (such as fear or stress) to hypothalamic autonomic output?',
+        options: [
+          'Cingulate gyrus, hippocampus, and amygdala',
+          'Precentral gyrus, postcentral gyrus, and occipital pole',
+          'Caudate, putamen, and globus pallidus',
+          'Malleus, incus, and stapes'
+        ],
+        answer: 0,
+        explanation: 'The limbic lobe/system forms a rim around the corpus callosum and includes the cingulate gyrus, parahippocampal gyrus, hippocampus (memory), and amygdala (fear/emotion), linking emotional processing to the hypothalamus.'
+      },
+      {
+        id: 'm3_14',
+        module: 'M3',
+        topic: 'Cardiovascular Autonomic Control & Nicotine',
+        question: 'Why does nicotine stimulation of nicotinic receptors on all autonomic ganglia produce an increase in systemic blood pressure alongside potential cardiac arrhythmia?',
+        options: [
+          'Systemic blood vessels are governed ONLY by the sympathetic system (causing vasoconstriction), while opposing sympathetic and parasympathetic signals to the heart compete on pacemaker cells',
+          'Systemic blood vessels are governed ONLY by the parasympathetic vagus nerve',
+          'Nicotine blocks all muscarinic receptors in skeletal muscle',
+          'Nicotine destroys the dorsal longitudinal fasciculus'
+        ],
+        answer: 0,
+        explanation: 'Only the sympathetic system governs systemic blood pressure (so stimulating sympathetic ganglia elevates blood pressure), whereas the heart receives competing sympathetic (T1–T5) and parasympathetic (CN X) inputs that simultaneously depolarize and hyperpolarize nodal cells, risking arrhythmia.'
+      },
+      {
+        id: 'm3_15',
+        module: 'M3',
+        topic: 'Prevertebral (Collateral) Ganglia',
+        question: 'Which three major prevertebral (collateral) ganglia receive sympathetic fibers via the greater and lesser splanchnic nerves to innervate abdominal and pelvic organs?',
+        options: [
+          'Celiac ganglion, superior mesenteric ganglion, and inferior mesenteric ganglion',
+          'Ciliary ganglion, pterygopalatine ganglion, and otic ganglion',
+          'Superior cervical ganglion, middle cervical ganglion, and ganglion impar',
+          'Dorsal root ganglion, spiral ganglion, and trigeminal ganglion'
+        ],
+        answer: 0,
+        explanation: 'Per Figure 15.2, splanchnic nerves (T5–L2) bypass the sympathetic chain to synapse in the three collateral/prevertebral ganglia: the celiac ganglion, superior mesenteric ganglion, and inferior mesenteric ganglion.'
+      },
+      {
+        id: 'm3_16',
+        module: 'M3',
+        topic: 'Medullary Autonomic Centers',
+        question: 'Within the CNS hierarchy controlling autonomic activity, which specific visceral functions are regulated by the medulla oblongata versus the hypothalamus?',
+        options: [
+          'Medulla regulates cardiac, vasomotor, and respiratory activities; Hypothalamus regulates body temperature, hunger, thirst, and water/electrolyte balance',
+          'Medulla regulates hunger and thirst; Hypothalamus regulates coughing and sneezing',
+          'Medulla regulates conscious voluntary speech; Hypothalamus regulates visual acuity',
+          'Medulla regulates skeletal muscle tone; Hypothalamus regulates cerebrospinal fluid reabsorption'
+        ],
+        answer: 0,
+        explanation: 'The medulla oblongata regulates cardiac, vasomotor, and respiratory activities, whereas the hypothalamus regulates body temperature, hunger, thirst, and water/electrolyte balance.'
+      },
+
+      // -----------------------------------------------------------------------
+      // MODULE 4: SOMATIC & SPECIAL SENSES (22 Questions)
+      // -----------------------------------------------------------------------
+      {
+        id: 'm4_01',
+        module: 'M4',
+        topic: 'Somatic Reflex Arcs & Reciprocal Inhibition',
+        question: 'During a painful withdrawal reflex (such as stepping on a tack), what complex spinal cord networking ensures you pull your foot away WITHOUT falling down?',
+        options: [
+          'Ipsilateral flexors are stimulated while ipsilateral extensors are inhibited, AND contralateral extensors are stimulated while contralateral flexors are inhibited',
+          'Both ipsilateral and contralateral flexors contract simultaneously while all extensors relax',
+          'Only a single sensory neuron and single motor neuron fire without any interneurons',
+          'The hypothalamus inhibits all somatic motor neurons in the ventral horn'
+        ],
+        answer: 0,
+        explanation: 'In withdrawal/crossed-extensor networking, interneurons stimulate ipsilateral flexors and inhibit ipsilateral extensors, while crossing over to stimulate contralateral extensors and inhibit contralateral flexors so you stay upright.'
+      },
+      {
+        id: 'm4_02',
+        module: 'M4',
+        topic: 'Structural & Functional Receptor Classification',
+        question: 'Structurally, sensory receptors are grouped into free nerve endings, encapsulated nerve endings, and specialized receptor cells. Which pairing of structure, functional type, and stimulus is accurate?',
+        options: [
+          'Free nerve endings = nociceptors & thermoreceptors (pain & temperature); Encapsulated = lamellated corpuscles (deep pressure); Specialized cell = photoreceptor (rod)',
+          'Free nerve endings = photoreceptors (light); Encapsulated = chemoreceptors (taste); Specialized cell = thermoreceptors (heat)',
+          'Free nerve endings = osmoreceptors (solute concentration); Encapsulated = rods; Specialized cell = nociceptors',
+          'Free nerve endings = hair cells (hearing); Encapsulated = olfactory bipolar cells; Specialized cell = Merkel discs'
+        ],
+        answer: 0,
+        explanation: 'Structural receptor classes: (1) Free nerve endings detect pain (nociceptors) and temperature (thermoreceptors); (2) Encapsulated nerve endings include lamellated (Pacinian) corpuscles (mechanoreceptors); (3) Specialized receptor cells include photoreceptors (rods/cones) and gustatory/hair cells.'
+      },
+      {
+        id: 'm4_03',
+        module: 'M4',
+        topic: 'Somatosensory Touch Receptors',
+        question: 'Match the cutaneous somatosensory receptors to their specific tactile modalities: Merkel cells, Meissner’s (tactile) corpuscles, Pacinian (lamellated) corpuscles, and Ruffini (bulbous) corpuscles.',
+        options: [
+          'Merkel = vibrations/sustained touch; Meissner’s = light touch; Pacinian = deep pressure; Ruffini = stretch',
+          'Merkel = deep pressure; Meissner’s = pain; Pacinian = temperature; Ruffini = light touch',
+          'Merkel = stretch; Meissner’s = deep pressure; Pacinian = light touch; Ruffini = itch',
+          'Merkel = temperature; Meissner’s = stretch; Pacinian = pain; Ruffini = hair movement'
+        ],
+        answer: 0,
+        explanation: 'Somatosensory cutaneous mechanoreceptors: Merkel cells detect vibrations/fine touch, Meissner’s (tactile) corpuscles detect light touch, Pacinian (lamellated) corpuscles detect deep pressure, and Ruffini (bulbous) corpuscles detect stretch.'
+      },
+      {
+        id: 'm4_04',
+        module: 'M4',
+        topic: 'Proprioceptors: Muscle Spindles vs. Golgi Tendon Organs',
+        question: 'How do muscle spindles and Golgi tendon organs exert opposite regulatory effects on skeletal muscle contraction?',
+        options: [
+          'Muscle spindles detect fiber stretch and STIMULATE contraction; Golgi tendon organs (in tendons) detect rising tension and INHIBIT contraction to protect the muscle',
+          'Muscle spindles detect tendon tension and INHIBIT contraction; Golgi tendon organs detect stretch and STIMULATE contraction',
+          'Both muscle spindles and Golgi tendon organs inhibit contraction when a muscle is stretched',
+          'Muscle spindles are exteroceptors in the epidermis, while Golgi tendon organs are chemoreceptors in blood vessels'
+        ],
+        answer: 0,
+        explanation: 'Muscle spindles (intrafusal fibers in skeletal muscle) respond to stretch by stimulating contraction, whereas Golgi tendon organs (in tendons) respond to increased tension by inhibiting contraction to maintain posture and prevent tearing.'
+      },
+      {
+        id: 'm4_05',
+        module: 'M4',
+        topic: 'Gustation (Taste) Submodalities & Papillae',
+        question: 'Which taste submodality is triggered directly by H+ influx (acids), which by Na+ influx, and which amino acid triggers umami via G-protein signaling?',
+        options: [
+          'Sour = H+ influx; Salty = Na+ influx; Umami = L-glutamate via G-protein signaling',
+          'Salty = H+ influx; Sour = L-glutamate; Umami = alkaloids via hyperpolarization',
+          'Sweet = Na+ influx; Bitter = H+ influx; Sour = glucose via G-protein signaling',
+          'Umami = Na+ influx; Salty = alkaloids; Bitter = H+ influx'
+        ],
+        answer: 0,
+        explanation: 'Gustation submodalities: Salty = Na+ influx causing depolarization; Sour = H+ influx from acids; Sweet = glucose (G-protein); Bitter = alkaloids; Umami = L-glutamate (G-protein). Gustatory receptor cells are epithelial and replaced every ~3 days.'
+      },
+      {
+        id: 'm4_06',
+        module: 'M4',
+        topic: 'Taste Pathways & Cranial Nerves',
+        question: 'Which three cranial nerves carry gustatory (taste) signals from the tongue to the solitary nucleus of the brainstem, which then projects via the thalamus to the parietal/insular cortex?',
+        options: [
+          'CN VII (Facial - anterior), CN IX (Glossopharyngeal - posterior), and CN X (Vagus - root of tongue)',
+          'CN V (Trigeminal), CN XI (Accessory), and CN XII (Hypoglossal)',
+          'CN I (Olfactory), CN II (Optic), and CN VIII (Vestibulocochlear)',
+          'CN III (Oculomotor), CN IV (Trochlear), and CN VI (Abducens)'
+        ],
+        answer: 0,
+        explanation: 'Taste signals are carried by CN VII (facial), CN IX (glossopharyngeal), and CN X (vagus, from the root of the tongue) to the solitary nucleus in the brainstem, relaying through the ventral posterior nucleus of the thalamus to the gustatory cortex.'
+      },
+      {
+        id: 'm4_07',
+        module: 'M4',
+        topic: 'Olfaction (Smell) Pathway',
+        question: 'In the olfactory epithelium of the superior nasal cavity, odorants dissolve in mucus and excite bipolar olfactory receptor neurons. Where do their axons pass, and where do they project?',
+        options: [
+          'Through the cribriform plate of the ethmoid bone to synapse with mitral cells in the olfactory bulb, then via the olfactory tract to the temporal lobe, limbic system, and hypothalamus',
+          'Through the optic canal to the lateral geniculate nucleus of the thalamus, then to the occipital lobe',
+          'Through the internal acoustic meatus to the inferior colliculus, then to the postcentral gyrus',
+          'Through the foramen magnum to the dorsal column nuclei of the medulla'
+        ],
+        answer: 0,
+        explanation: 'Axons of olfactory receptor neurons (CN I) pass through foramina in the cribriform plate of the ethmoid bone to synapse with mitral cells in the olfactory bulb, projecting to the temporal lobe olfactory cortex, limbic system, and hypothalamus (linking smell to memory and emotion).'
+      },
+      {
+        id: 'm4_08',
+        module: 'M4',
+        topic: 'Middle Ear Ossicles & Amplification',
+        question: 'In the middle ear, sound vibrations travel from the tympanic membrane across the malleus, incus, and stapes to the oval window. By how much are vibrations amplified, and which two muscles dampen loud noises?',
+        options: [
+          'Amplified 20-fold due to size difference between tympanic membrane and oval window; dampened by tensor tympani (on malleus) and stapedius (on stapes)',
+          'Amplified 2-fold; dampened by orbicularis oculi and levator palpebrae superioris',
+          'Amplified 100-fold; dampened by superior and inferior oblique muscles',
+          'Reduced 20-fold; dampened by ciliary muscle and pupillary sphincter'
+        ],
+        answer: 0,
+        explanation: 'The 3 auditory ossicles (malleus, incus, stapes) amplify vibrations 20-fold because the tympanic membrane is much larger than the oval window. The tensor tympani (attached to malleus) and stapedius (attached to stapes) contract to dampen loud noises and protect inner ear structures.'
+      },
+      {
+        id: 'm4_09',
+        module: 'M4',
+        topic: 'Inner Ear Fluids & Cochlear Chambers',
+        question: 'In the cochlea, which fluid fills the scala vestibuli and scala tympani (osseous labyrinth), and which fluid fills the central cochlear duct / scala media (membranous labyrinth)?',
+        options: [
+          'Perilymph fills scala vestibuli and scala tympani; Endolymph fills the cochlear duct (scala media)',
+          'Endolymph fills scala vestibuli and scala tympani; Perilymph fills the cochlear duct',
+          'Aqueous humor fills scala vestibuli; Vitreous humor fills scala tympani',
+          'Cerebrospinal fluid fills the cochlear duct; Plasma fills the oval window'
+        ],
+        answer: 0,
+        explanation: 'The space between the bony and membranous labyrinths (including scala vestibuli and scala tympani) is filled with perilymph, whereas the membranous labyrinth (cochlear duct / scala media, bounded by vestibular and basilar membranes) is filled with endolymph.'
+      },
+      {
+        id: 'm4_10',
+        module: 'M4',
+        topic: 'Organ of Corti & Frequency Coding',
+        question: 'Within the spiral organ (organ of Corti) on the basilar membrane, how are high-frequency sounds (near 20,000 Hz) versus low-frequency sounds (near 20 Hz) encoded?',
+        options: [
+          'High frequencies deflect hair cells near the BASE of the cochlea (oval window); low frequencies deflect hair cells near the APEX',
+          'Low frequencies deflect hair cells near the BASE of the cochlea; high frequencies deflect hair cells near the APEX',
+          'All frequencies vibrate the tectorial membrane uniformly from base to apex',
+          'Hair cells fire action potentials down their own myelinated axons directly to the thalamus'
+        ],
+        answer: 0,
+        explanation: 'Hair cells (which lack axons and release neurotransmitters when stereocilia bend against the tectorial membrane) are tonotopically mapped: hair cells at the stiff BASE of the cochlea are activated by high frequencies (20,000 Hz), while those at the flexible APEX are activated by low frequencies (20 Hz).'
+      },
+      {
+        id: 'm4_11',
+        module: 'M4',
+        topic: 'Equilibrium: Vestibule vs. Semicircular Canals',
+        question: 'Compare the equilibrium organs of the inner ear: what do the utricle and saccule (maculae with otoliths) detect versus the semicircular canals (crista ampullaris with cupula in the ampulla)?',
+        options: [
+          'Utricle & saccule (otoliths) sense static head position and linear acceleration/gravity; Semicircular canals (cupula) sense rotational movement of the head',
+          'Utricle & saccule sense rotational head movement; Semicircular canals sense linear gravity',
+          'Utricle & saccule sense high-frequency sound; Semicircular canals sense low-frequency sound',
+          'Both utricle and semicircular canals contain rhodopsin to detect light intensity'
+        ],
+        answer: 0,
+        explanation: 'In the vestibule, the maculae of the utricle and saccule contain hair cells embedded in a gelatinous mass with heavy otoliths that shear with gravity/linear acceleration. In the 3 semicircular canals (at ~90° angles), rotational head movement displaces endolymph, bending the gelatinous cupula over hair cells in the crista ampullaris.'
+      },
+      {
+        id: 'm4_12',
+        module: 'M4',
+        topic: 'Vestibulo-Ocular Reflex',
+        question: 'How does the vestibulo-ocular reflex keep your eyes fixed on a visual target while your head rotates?',
+        options: [
+          'Vestibular nuclei project to oculomotor (III), trochlear (IV), and abducens (VI) nuclei to move the eyes in the OPPOSITE direction of head rotation',
+          'Vestibular nuclei inhibit the optic nerve so no visual image reaches the retina during movement',
+          'The superior colliculus rotates the eyes in the SAME direction and speed as head rotation',
+          'The ciliary muscle constricts the lens to blur peripheral motion'
+        ],
+        answer: 0,
+        explanation: 'Vestibular nerve afferents project to brainstem vestibular nuclei and onward to CN III, IV, and VI nuclei, exciting extraocular muscles on one side and inhibiting the opposite side so the eyes move in the opposite direction of head rotation, stabilizing the image on the retina.'
+      },
+      {
+        id: 'm4_13',
+        module: 'M4',
+        topic: 'Tunics of the Eye',
+        question: 'Identify the correct structures belonging to the three tunics (layers) of the eyeball from outer to inner:',
+        options: [
+          'Outer fibrous = sclera & cornea; Middle vascular = choroid, ciliary body & iris; Inner nervous = retina',
+          'Outer fibrous = retina & fovea; Middle vascular = sclera & cornea; Inner nervous = choroid & iris',
+          'Outer fibrous = conjunctiva & lens; Middle vascular = optic disc & macula; Inner nervous = sclera',
+          'Outer fibrous = choroid & iris; Middle vascular = retina & rods; Inner nervous = cornea'
+        ],
+        answer: 0,
+        explanation: 'The eyeball wall has 3 layers: (1) outer fibrous layer (posterior 5/6 white sclera, anterior 1/6 transparent cornea); (2) middle vascular layer (melanin-rich choroid, ciliary body with ciliary muscle/suspensory ligaments, and iris); and (3) inner nervous layer (retina).'
+      },
+      {
+        id: 'm4_14',
+        module: 'M4',
+        topic: 'Eye Cavities, Humors & Glaucoma',
+        question: 'What fluid fills the anterior cavity (anterior and posterior chambers between cornea and lens), how is it drained, and what condition results if drainage is blocked?',
+        options: [
+          'Aqueous humor (produced by ciliary body); drains into the scleral venous sinus (canal of Schlemm); blockage causes glaucoma',
+          'Vitreous humor (produced by retina); drains into the lacrimal duct; blockage causes night blindness',
+          'Endolymph (produced by choroid); drains into the Eustachian tube; blockage causes vertigo',
+          'Aqueous humor (produced by cornea); drains into the optic disc; blockage causes cataracts'
+        ],
+        answer: 0,
+        explanation: 'The anterior cavity (divided by the iris into anterior and posterior chambers) is filled with aqueous humor secreted by the ciliary body and drained via the scleral venous sinus (canal of Schlemm). Blocked drainage increases intraocular pressure, causing glaucoma. The posterior cavity contains vitreous humor.'
+      },
+      {
+        id: 'm4_15',
+        module: 'M4',
+        topic: 'Retinal Photoreceptors & Phototransduction',
+        question: 'Compare rods and cones in the retina, including what happens to membrane ion channels when light strikes rhodopsin:',
+        options: [
+          'Rods (20x more numerous, rhodopsin, dim light/gray) and Cones (color: red/green/blue opsins); light decomposes rhodopsin and CLOSES Na+ channels causing hyperpolarization',
+          'Cones are 20x more numerous than rods; light OPENS Na+ channels in rods causing rapid depolarization',
+          'Rods detect color using iodopsins; light triggers Ca2+ efflux from the optic disc',
+          'Rods and cones sit in front of the ganglion cell axons and are concentrated inside the optic disc'
+        ],
+        answer: 0,
+        explanation: 'Rods are ~20x more numerous, detect dim light (not color) via rhodopsin, and require vitamin A to regenerate. Cones require bright light and detect color via 3 opsins (red/erythrolabe, green/chlorolabe, blue/cyanolabe). In darkness Na+ channels are open; in light, rhodopsin decomposes and Na+ channels CLOSE, hyperpolarizing the photoreceptor.'
+      },
+      {
+        id: 'm4_16',
+        module: 'M4',
+        topic: 'Fovea Centralis vs. Optic Disc',
+        question: 'Why does the fovea centralis provide the sharpest visual acuity, whereas the optic disc is the physiological blind spot?',
+        options: [
+          'Fovea centralis at the center of the retina contains ONLY photoreceptors (cones) with overlying layers pushed aside; the optic disc has NO photoreceptors because RGC axons exit there',
+          'Fovea centralis contains only rods and blood vessels; the optic disc contains only cones',
+          'Fovea centralis is where the lens attaches; the optic disc is covered by the ciliary body',
+          'Fovea centralis projects to the hypothalamus; the optic disc projects to the cochlea'
+        ],
+        answer: 0,
+        explanation: 'At the exact center of the retina, the fovea centralis contains ONLY photoreceptors, giving the best visual acuity/sharpness. The optic disc is the blind spot because retinal ganglion cell (RGC) axons converge and exit as the optic nerve (II) with zero photoreceptors.'
+      },
+      {
+        id: 'm4_17',
+        module: 'M4',
+        topic: 'Visual Pathways & Cortical Streams',
+        question: 'At the optic chiasm, axons from the medial (nasal) half of each retina cross to the opposite side while lateral fibers stay ipsilateral. Once visual signals reach the primary visual cortex, what do the dorsal and ventral visual streams determine?',
+        options: [
+          'Dorsal stream (to parietal lobe) determines "Where is it?"; Ventral stream (to temporal lobe) determines "What is it?"',
+          'Dorsal stream (to temporal lobe) determines "What is it?"; Ventral stream (to frontal lobe) controls pupil dilation',
+          'Dorsal stream controls circadian rhythms; Ventral stream controls the vestibulo-ocular reflex',
+          'Both streams project exclusively to the cerebellum for balance'
+        ],
+        answer: 0,
+        explanation: 'From the lateral geniculate nucleus of the thalamus, visual information reaches the occipital visual cortex (inverted and reversed) and divides into two processing streams: the dorsal stream to the parietal lobe ("Where is it?") and the ventral stream to the temporal lobe ("What is it?").'
+      },
+      {
+        id: 'm4_18',
+        module: 'M4',
+        topic: 'Ascending Sensory Pathways: Dorsal Column vs. Spinothalamic',
+        question: 'Compare the dorsal column system and the spinothalamic tract in terms of sensory modalities and where their pathways cross the midline:',
+        options: [
+          'Dorsal column carries fine touch & proprioception (fasciculus gracilis medial/lower body, cuneatus lateral/upper body) and crosses in the MEDULLA (medial lemniscus); Spinothalamic carries pain & temperature and crosses in the SPINAL CORD',
+          'Dorsal column carries pain & temperature and crosses in the spinal cord; Spinothalamic carries fine touch and crosses in the midbrain',
+          'Both pathways ascend ipsilaterally all the way to the precentral gyrus without ever crossing',
+          'Fasciculus gracilis carries upper arm sensation, while fasciculus cuneatus carries lower leg sensation'
+        ],
+        answer: 0,
+        explanation: 'Both start in the DRG and end at the thalamus → postcentral gyrus. The dorsal column system (fine touch/proprioception: medial fasciculus gracilis for lower body, lateral fasciculus cuneatus for upper body) synapses in the medulla and crosses as the medial lemniscus. The spinothalamic tract (pain/temperature) synapses in the dorsal horn and crosses in the spinal cord.'
+      },
+      {
+        id: 'm4_19',
+        module: 'M4',
+        topic: 'Sensory Homunculus & Frontal Motor Areas',
+        question: 'In the postcentral gyrus (somatosensory cortex) and precentral gyrus (primary motor cortex), how is the body mapped, and what determines the cortical surface area devoted to a body part?',
+        options: [
+          'Mapped medial-to-lateral from lower body (foot/leg) to upper body (hand/face); more sensitive or finely controlled areas (hands, lips, tongue) occupy disproportionately larger cortical areas',
+          'Mapped medial-to-lateral from face to toes; cortical area is strictly proportional to the physical weight of the organ',
+          'Mapped anterior-to-posterior in the occipital lobe; the trunk and back occupy the largest cortical area',
+          'Mapped randomly across the corpus callosum'
+        ],
+        answer: 0,
+        explanation: 'The homunculus maps the body medial-to-lateral from lower body (foot, leg, hip) to upper body (hand, face, lips, tongue), with greater cortical area devoted to regions with higher receptor density or more precise motor units.'
+      },
+      {
+        id: 'm4_20',
+        module: 'M4',
+        topic: 'Descending Corticospinal Motor Tracts',
+        question: 'Upper motor neurons (Betz cells) in the precentral gyrus descend through the cerebral peduncles and medullary pyramids. What is the functional difference between the lateral corticospinal tract and the anterior corticospinal tract?',
+        options: [
+          'Lateral corticospinal tract decussates in the medulla and controls APPENDICULAR (limb) muscles; Anterior corticospinal tract controls AXIAL (trunk) muscles',
+          'Lateral corticospinal tract controls AXIAL trunk muscles; Anterior corticospinal tract controls APPENDICULAR finger muscles',
+          'Lateral corticospinal tract innervates smooth muscle; Anterior corticospinal tract innervates cardiac muscle',
+          'Both tracts terminate in the dorsal root ganglion to inhibit pain'
+        ],
+        answer: 0,
+        explanation: 'Upper motor neurons descend via corticobulbar (to cranial motor nuclei) and corticospinal tracts: the lateral corticospinal tract crosses at the medullary pyramids to control appendicular (limb) muscles, while the anterior corticospinal tract controls axial (trunk) muscles.'
+      },
+      {
+        id: 'm4_21',
+        module: 'M4',
+        topic: 'Extrapyramidal Descending Tracts',
+        question: 'Which extrapyramidal descending tract originates in the superior colliculus to control posture in response to visual stimuli, and which originates in the vestibular nuclei to maintain balance?',
+        options: [
+          'Tectospinal tract (from superior colliculus); Vestibulospinal tract (from vestibular nuclei)',
+          'Reticulospinal tract (from superior colliculus); Spinothalamic tract (from vestibular nuclei)',
+          'Corticobulbar tract (from superior colliculus); Medial lemniscus (from vestibular nuclei)',
+          'Dorsal longitudinal fasciculus (from superior colliculus); Fasciculus gracilis (from vestibular nuclei)'
+        ],
+        answer: 0,
+        explanation: 'Extrapyramidal descending tracts outside the medullary pyramids include: Tectospinal (midbrain superior colliculus → spinal cord for visual postural reflexes), Reticulospinal (reticular system → trunk/proximal limbs & muscle tone), and Vestibulospinal (vestibular nuclei → posture, movement, and balance).'
+      },
+      {
+        id: 'm4_22',
+        module: 'M4',
+        topic: 'Auditory Brainstem & Thalamus Pathway',
+        question: 'Trace the central auditory pathway from the vestibulocochlear nerve (CN VIII) to the auditory cortex of the temporal lobe:',
+        options: [
+          'Cochlear nuclei in medulla → auditory nuclei of brainstem → inferior colliculus (midbrain) → medial geniculate nucleus of thalamus → auditory cortex (temporal lobe)',
+          'Superior colliculus → lateral geniculate nucleus of thalamus → postcentral gyrus (parietal lobe)',
+          'Solitary nucleus → ventral posterior nucleus of thalamus → occipital lobe',
+          'Olfactory bulb → mammillary bodies → precentral gyrus (frontal lobe)'
+        ],
+        answer: 0,
+        explanation: 'Auditory fibers in CN VIII synapse in the cochlear nuclei of the medulla, ascend to brainstem auditory nuclei to localize sound, relay through the inferior colliculus of the midbrain to the medial geniculate nucleus of the thalamus, and project to the auditory cortex in the temporal lobe.'
+      }
+    ];
+
+    // =========================================================================
+    // STATE MANAGEMENT & LOCALSTORAGE PERSISTENCE
+    // =========================================================================
+    const STORAGE_KEY = 'ap1_nervous_system_mastery_v1';
+
+    let state = {
+      activeModule: 'ALL',
+      masteredIds: [],      // Array of mastered question IDs
+      queueIds: [],         // Active randomized queue of non-mastered IDs for current module
+      currentQuestionId: null,
+      shuffledOptions: [],  // Array of { text, isCorrect }
+      answered: false,
+      selectedOptionIdx: null,
+      streak: 0,
+      totalAttempts: 0,
+      totalCorrect: 0
+    };
+
+    function saveState() {
+      try {
+        const toSave = {
+          activeModule: state.activeModule,
+          masteredIds: state.masteredIds,
+          streak: state.streak,
+          totalAttempts: state.totalAttempts,
+          totalCorrect: state.totalCorrect
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(toSave));
+      } catch (e) {
+        // Ignore storage quota errors in restricted frames
+      }
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state.activeModule = parsed.activeModule || 'ALL';
+          state.masteredIds = Array.isArray(parsed.masteredIds) ? parsed.masteredIds : [];
+          state.streak = parsed.streak || 0;
+          state.totalAttempts = parsed.totalAttempts || 0;
+          state.totalCorrect = parsed.totalCorrect || 0;
+        }
+      } catch (e) {
+        // Fallback to clean state
+      }
+    }
+
+    // True Fisher-Yates Shuffle
+    function fisherYatesShuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function getModuleQuestions(modId) {
+      if (modId === 'ALL') return QUESTION_BANK;
+      return QUESTION_BANK.filter(q => q.module === modId);
+    }
+
+    // Build non-repeating queue of unmastered questions for active module
+    function rebuildQueue(modId) {
+      const modQuestions = getModuleQuestions(modId);
+      const unmastered = modQuestions
+        .filter(q => !state.masteredIds.includes(q.id))
+        .map(q => q.id);
+      state.queueIds = fisherYatesShuffle(unmastered);
+    }
+
+    function drawNextQuestion() {
+      state.answered = false;
+      state.selectedOptionIdx = null;
+
+      if (state.queueIds.length === 0) {
+        rebuildQueue(state.activeModule);
+      }
+
+      if (state.queueIds.length === 0) {
+        // Entire module is mastered!
+        state.currentQuestionId = null;
+        state.shuffledOptions = [];
+        renderAll();
+        return;
+      }
+
+      // Draw from front of shuffled queue
+      const nextId = state.queueIds[0];
+      state.currentQuestionId = nextId;
+      const qObj = QUESTION_BANK.find(q => q.id === nextId);
+
+      // Shuffle options so position memory cannot be used
+      const mappedOpts = qObj.options.map((text, idx) => ({
+        text,
+        isCorrect: idx === qObj.answer
+      }));
+      state.shuffledOptions = fisherYatesShuffle(mappedOpts);
+
+      renderAll();
+    }
+
+    function selectModule(modId) {
+      state.activeModule = modId;
+      rebuildQueue(modId);
+      saveState();
+      drawNextQuestion();
+    }
+
+    function handleAnswer(optIdx) {
+      if (state.answered) return;
+      state.answered = true;
+      state.selectedOptionIdx = optIdx;
+      state.totalAttempts += 1;
+
+      const chosen = state.shuffledOptions[optIdx];
+      const qId = state.currentQuestionId;
+
+      if (chosen.isCorrect) {
+        state.totalCorrect += 1;
+        state.streak += 1;
+        // Mark mastered and permanently retire from active queue so it won't repeat
+        if (!state.masteredIds.includes(qId)) {
+          state.masteredIds.push(qId);
+        }
+        state.queueIds = state.queueIds.filter(id => id !== qId);
+      } else {
+        state.streak = 0;
+        // Remove from front of queue and re-insert randomly later in the queue for spaced repetition
+        state.queueIds.shift();
+        if (state.queueIds.length === 0) {
+          state.queueIds.push(qId);
+        } else {
+          const insertPos = Math.floor(Math.random() * state.queueIds.length) + 1;
+          state.queueIds.splice(insertPos, 0, qId);
+        }
+      }
+
+      saveState();
+      renderAll();
+    }
+
+    function resetModuleOnly(modId) {
+      const modIds = getModuleQuestions(modId).map(q => q.id);
+      state.masteredIds = state.masteredIds.filter(id => !modIds.includes(id));
+      rebuildQueue(modId);
+      saveState();
+      drawNextQuestion();
+    }
+
+    function resetAllProgress() {
+      state.masteredIds = [];
+      state.streak = 0;
+      state.totalAttempts = 0;
+      state.totalCorrect = 0;
+      rebuildQueue(state.activeModule);
+      saveState();
+      drawNextQuestion();
+    }
+
+    // =========================================================================
+    // UI RENDERING
+    // =========================================================================
+    function renderStatsAndTabs() {
+      const totalAll = QUESTION_BANK.length;
+      const masteredAll = state.masteredIds.length;
+      const pctAll = Math.round((masteredAll / totalAll) * 100);
+
+      document.getElementById('stat-mastered').textContent = `${masteredAll} / ${totalAll}`;
+      document.getElementById('stat-remaining').textContent = `${state.queueIds.length}`;
+      document.getElementById('stat-streak').textContent = `${state.streak} 🔥`;
+
+      if (state.totalAttempts === 0) {
+        document.getElementById('stat-accuracy').textContent = '—';
+      } else {
+        const acc = Math.round((state.totalCorrect / state.totalAttempts) * 100);
+        document.getElementById('stat-accuracy').textContent = `${acc}%`;
+      }
+
+      document.getElementById('progress-label').textContent = `Overall Deck Mastery: ${pctAll}% (${masteredAll} of ${totalAll} retired)`;
+      document.getElementById('progress-bar').style.width = `${pctAll}%`;
+
+      // Render Module Tabs
+      const tabsEl = document.getElementById('module-tabs');
+      tabsEl.innerHTML = MODULES.map(m => {
+        const mQs = getModuleQuestions(m.id);
+        const mMastered = mQs.filter(q => state.masteredIds.includes(q.id)).length;
+        const isComplete = mMastered === mQs.length;
+        const isActive = state.activeModule === m.id;
+
+        const baseClasses = 'text-left p-3 rounded-xl border transition focus:outline-none focus:ring-2 focus:ring-teal-400 flex flex-col justify-between';
+        const activeClasses = isActive
+          ? 'bg-teal-500/15 border-teal-400 text-white shadow-md shadow-teal-950/40'
+          : 'bg-slate-900/80 border-slate-800 hover:border-slate-600 text-slate-300';
+
+        return `
+          <button type="button" role="tab" aria-selected="${isActive}" onclick="selectModule('${m.id}')" class="${baseClasses} ${activeClasses}">
+            <div class="flex items-center justify-between gap-1">
+              <span class="text-xs font-extrabold ${isActive ? 'text-teal-300' : 'text-slate-200'}">${m.short}</span>
+              ${isComplete ? '<span class="text-xs text-emerald-400 font-bold" title="Module Mastered">✓</span>' : ''}
+            </div>
+            <div class="mt-1.5 flex items-center justify-between text-[11px] text-slate-400">
+              <span>${m.badge}</span>
+              <span class="font-semibold ${isComplete ? 'text-emerald-400' : 'text-slate-300'}">${mMastered}/${mQs.length}</span>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderQuestionCard() {
+      const container = document.getElementById('question-container');
+
+      // Check if active module is 100% mastered
+      if (!state.currentQuestionId) {
+        const modObj = MODULES.find(m => m.id === state.activeModule);
+        const modCount = getModuleQuestions(state.activeModule).length;
+        container.innerHTML = `
+          <div class="text-center py-8 px-4 animate-card">
+            <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-emerald-500/15 border border-emerald-400/40 text-3xl mb-4">
+              🏆
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-white">
+              ${modObj.name} Mastered!
+            </h2>
+            <p class="text-slate-300 max-w-lg mx-auto mt-3 text-sm sm:text-base leading-relaxed">
+              You have successfully answered and retired all <strong class="text-teal-300">${modCount} questions</strong> in this deck. None of these items will repeat unless you choose to practice this module again.
+            </p>
+            <div class="mt-7 flex flex-wrap justify-center gap-3">
+              <button type="button" onclick="resetModuleOnly('${state.activeModule}')" class="px-5 py-3 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 font-extrabold text-sm transition shadow-lg">
+                ↺ Practice This Module Again
+              </button>
+              ${state.activeModule !== 'ALL' ? `
+                <button type="button" onclick="selectModule('ALL')" class="px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-sm border border-slate-700 transition">
+                  Switch to All Modules
+                </button>
+              ` : ''}
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const qObj = QUESTION_BANK.find(q => q.id === state.currentQuestionId);
+      const modInfo = MODULES.find(m => m.id === qObj.module);
+      const letters = ['A', 'B', 'C', 'D'];
+
+      const optionsHtml = state.shuffledOptions.map((opt, idx) => {
+        let btnClass = 'bg-slate-950/80 hover:bg-slate-800/90 border-slate-700/80 text-slate-100';
+        let badgeClass = 'bg-slate-800 text-teal-300 border-slate-700';
+        let statusIcon = '';
+
+        if (state.answered) {
+          if (opt.isCorrect) {
+            btnClass = 'bg-emerald-950/70 border-emerald-400 text-emerald-100 ring-1 ring-emerald-400/50';
+            badgeClass = 'bg-emerald-500 text-slate-950 border-emerald-400';
+            statusIcon = '<span class="ml-auto text-emerald-400 font-extrabold text-sm">✓ Mastered</span>';
+          } else if (idx === state.selectedOptionIdx) {
+            btnClass = 'bg-rose-950/70 border-rose-500 text-rose-100';
+            badgeClass = 'bg-rose-500 text-white border-rose-400';
+            statusIcon = '<span class="ml-auto text-rose-400 font-extrabold text-sm">✗ Re-queued</span>';
+          } else {
+            btnClass = 'bg-slate-950/40 border-slate-800/60 text-slate-500 opacity-65';
+            badgeClass = 'bg-slate-900 text-slate-600 border-slate-800';
+          }
+        }
+
+        return `
+          <button
+            type="button"
+            ${state.answered ? 'disabled' : ''}
+            onclick="handleAnswer(${idx})"
+            class="option-btn w-full text-left p-4 rounded-xl border flex items-start gap-3.5 focus:outline-none focus:ring-2 focus:ring-teal-400 ${btnClass}"
+          >
+            <span class="flex-shrink-0 w-7 h-7 rounded-lg border flex items-center justify-center text-xs font-extrabold mt-0.5 ${badgeClass}">
+              ${letters[idx]}
+            </span>
+            <span class="text-sm sm:text-base leading-snug font-medium pr-2">${opt.text}</span>
+            ${statusIcon}
+          </button>
+        `;
+      }).join('');
+
+      let feedbackHtml = '';
+      if (state.answered) {
+        const isCorrect = state.shuffledOptions[state.selectedOptionIdx].isCorrect;
+        feedbackHtml = `
+          <div class="mt-6 p-5 rounded-xl border animate-card ${isCorrect ? 'bg-emerald-950/35 border-emerald-500/50' : 'bg-rose-950/35 border-rose-500/50'}">
+            <div class="flex items-center gap-2 font-extrabold text-sm sm:text-base ${isCorrect ? 'text-emerald-300' : 'text-rose-300'}">
+              <span>${isCorrect ? '✓ Correct — Question Mastered & Retired from Queue!' : '✗ Missed — Question Returned to Queue for Review'}</span>
+            </div>
+            <p class="mt-2 text-sm sm:text-base text-slate-200 leading-relaxed">
+              <strong class="text-white">Lecture Key:</strong> ${qObj.explanation}
+            </p>
+            <div class="mt-4 flex justify-end">
+              <button id="btn-next-q" type="button" onclick="drawNextQuestion()" class="px-6 py-2.5 rounded-xl bg-teal-400 hover:bg-teal-300 text-slate-950 font-extrabold text-sm transition shadow-lg focus:outline-none focus:ring-2 focus:ring-white">
+                Next Question →
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      container.innerHTML = `
+        <div class="animate-card">
+          <!-- Card Metadata Header -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-slate-800">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-1 rounded-md text-xs font-bold bg-indigo-500/15 text-indigo-300 border border-indigo-400/30">
+                ${modInfo.name}
+              </span>
+              <span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-800 text-slate-300 border border-slate-700">
+                ${qObj.topic}
+              </span>
+            </div>
+            <span class="text-xs font-mono text-slate-400">
+              Remaining in Deck: <strong class="text-teal-300">${state.queueIds.length}</strong>
+            </span>
+          </div>
+
+          <!-- Prompt -->
+          <h2 class="text-lg sm:text-xl font-bold text-white leading-relaxed mb-6">
+            ${qObj.question}
+          </h2>
+
+          <!-- Shuffled Options -->
+          <div class="space-y-3" role="group" aria-label="Answer choices">
+            ${optionsHtml}
+          </div>
+
+          <!-- Immediate Physiological Explanation -->
+          ${feedbackHtml}
+        </div>
+      `;
+
+      if (state.answered) {
+        const nextBtn = document.getElementById('btn-next-q');
+        if (nextBtn) nextBtn.focus();
+      }
+    }
+
+    function renderAll() {
+      renderStatsAndTabs();
+      renderQuestionCard();
+    }
+
+    // =========================================================================
+    // MODAL HANDLERS & KEYBOARD SHORTCUTS
+    // =========================================================================
+    function openReportModal() {
+      const body = document.getElementById('report-body');
+      const moduleItems = MODULES.filter(m => m.id !== 'ALL');
+
+      body.innerHTML = moduleItems.map(m => {
+        const qs = getModuleQuestions(m.id);
+        const done = qs.filter(q => state.masteredIds.includes(q.id)).length;
+        const pct = Math.round((done / qs.length) * 100);
+        return `
+          <div class="bg-slate-950 border border-slate-800 rounded-xl p-4">
+            <div class="flex justify-between items-center mb-1.5">
+              <span class="font-bold text-sm text-white">${m.name}</span>
+              <span class="text-xs font-extrabold ${pct === 100 ? 'text-emerald-400' : 'text-teal-300'}">${done} / ${qs.length} (${pct}%)</span>
+            </div>
+            <div class="w-full h-2 bg-slate-900 rounded-full overflow-hidden">
+              <div class="h-full bg-teal-400 transition-all duration-300" style="width: ${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('modal-report').classList.remove('hidden');
+    }
+
+    document.getElementById('btn-reset').addEventListener('click', () => {
+      document.getElementById('modal-reset').classList.remove('hidden');
+    });
+    document.getElementById('cancel-reset').addEventListener('click', () => {
+      document.getElementById('modal-reset').classList.add('hidden');
+    });
+    document.getElementById('confirm-reset').addEventListener('click', () => {
+      document.getElementById('modal-reset').classList.add('hidden');
+      resetAllProgress();
+    });
+
+    document.getElementById('btn-breakdown').addEventListener('click', openReportModal);
+    document.getElementById('close-report').addEventListener('click', () => {
+      document.getElementById('modal-report').classList.add('hidden');
+    });
+    document.getElementById('done-report').addEventListener('click', () => {
+      document.getElementById('modal-report').classList.add('hidden');
+    });
+
+    // Keyboard navigation (A/B/C/D or 1/2/3/4 to answer, Enter/Space for Next)
+    document.addEventListener('keydown', (e) => {
+      if (!document.getElementById('modal-reset').classList.contains('hidden')) return;
+      if (!document.getElementById('modal-report').classList.contains('hidden')) return;
+
+      const key = e.key.toUpperCase();
+      if (!state.answered && state.currentQuestionId) {
+        const map = { 'A': 0, '1': 0, 'B': 1, '2': 1, 'C': 2, '3': 2, 'D': 3, '4': 3 };
+        if (key in map && map[key] < state.shuffledOptions.length) {
+          e.preventDefault();
+          handleAnswer(map[key]);
+        }
+      } else if (state.answered && (e.key === 'Enter' || e.key === ' ')) {
+        if (document.activeElement && document.activeElement.id !== 'btn-next-q') {
+          e.preventDefault();
+          drawNextQuestion();
+        }
+      }
+    });
+
+    // Initialize Application
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      rebuildQueue(state.activeModule);
+      drawNextQuestion();
+    });
+  </script>
+</body>
+</html>
